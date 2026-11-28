@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaraStats — National Statistics Office of Nusara</title>
+<meta name="description" content="Official statistics of Nusara: population, economy, labour, health, education and environment, published by the National Statistics Office.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">N</span>
+      <h1><a href="index.html">NusaraStats</a></h1>
+      <span class="tag">National Statistics Office of Nusara</span>
+    </div>
+    <nav class="mainnav" aria-label="Sections">
+      <a href="index.html" class="active">Home</a>
+      <a href="population.html">Population</a>
+      <a href="economy.html">Economy</a>
+      <a href="health.html">Health</a>
+      <a href="education.html">Education</a>
+      <a href="environment.html">Environment</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>Nusara in numbers</h2>
+    <p class="lede">Official statistics for the five provinces of Nusara, published by the National Statistics Office. Figures are drawn from the 2025 Population Census, the National Accounts and the quarterly Labour Force Survey.</p>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Population, 2025</div>
+        <div class="value">4.82<span class="unit"> million</span></div>
+        <div class="delta">+1.1% on 2024</div>
+      </div>
+      <div class="kpi">
+        <div class="label">GDP, 2025</div>
+        <div class="value">38.4<span class="unit"> bn NSD</span></div>
+        <div class="delta">+4.2% real growth</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Unemployment</div>
+        <div class="value">5.1<span class="unit">%</span></div>
+        <div class="delta">−0.3 pts on 2024</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Life expectancy</div>
+        <div class="value">76.8<span class="unit"> years</span></div>
+        <div class="delta">+0.4 on 2023</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Trends at a glance</h3>
+      <p class="small">Switch the chart to compare the two headline series. Both series come from the Office's published tables.</p>
+      <div class="toggle" id="home-toggle">
+        <button type="button" data-view="population">Population, 2015–2025</button>
+        <button type="button" data-view="growth">GDP growth, 2016–2025</button>
+      </div>
+      <p class="chart-title" id="home-chart-title">Population of Nusara, 2015–2025</p>
+      <p class="chart-sub" id="home-chart-sub">Millions of people, mid-year estimates. Source: Population Census 2025 and intercensal estimates.</p>
+      <div class="chart-wrap" id="home-chart"></div>
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <h3>Explore by topic</h3>
+        <ul class="tight">
+          <li><a href="population.html">Population</a> — age structure, the five provinces, urban share.</li>
+          <li><a href="economy.html">Economy</a> — GDP by sector, growth, inflation and trade.</li>
+          <li><a href="health.html">Health</a> — life expectancy, infant mortality, beds and doctors.</li>
+          <li><a href="education.html">Education</a> — literacy, enrolment and schools.</li>
+          <li><a href="environment.html">Environment</a> — forest cover, renewable energy, emissions.</li>
+          <li><a href="methodology.html">Methodology</a> — how every figure is compiled and sourced.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Latest releases</h3>
+        <div class="release"><span><a href="population.html">Population Census 2025 — headline results</a></span><span class="date">18 Nov 2025</span></div>
+        <div class="release"><span><a href="economy.html">National Accounts, third quarter 2025</a></span><span class="date">04 Nov 2025</span></div>
+        <div class="release"><span><a href="health.html">Health Statistics 2024</a></span><span class="date">21 Oct 2025</span></div>
+        <div class="release"><span><a href="education.html">Education Statistics 2025</a></span><span class="date">30 Sep 2025</span></div>
+        <div class="release"><span><a href="environment.html">Environment Indicators 2025</a></span><span class="date">12 Sep 2025</span></div>
+      </div>
+    </div>
+
+    <div class="note">Nusara is a fictional nation created for this site; every figure is internally consistent across the sections and is presented exactly as a national statistics office would publish it, with its source and year.</div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <h4>National Statistics Office of Nusara</h4>
+    <p>1 Merdeka Square, Port Selat, Nusara · Statistics compiled under the Statistics Act of Nusara. Figures updated 28 November 2026. See <a href="methodology.html">Methodology</a> for sources and notes.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  var pop = NUSARA.population;
+  var eco = NUSARA.economy;
+  function show(view) {
+    var title = document.getElementById("home-chart-title");
+    var sub = document.getElementById("home-chart-sub");
+    if (view === "growth") {
+      title.textContent = "Real GDP growth, 2016–2025";
+      sub.textContent = "Percent change on the previous year. Source: National Accounts 2025.";
+      NusaraCharts.line("home-chart", eco.growthYears, eco.growth, { unit: "%", decimals: 1, color: "#e76f51" });
+    } else {
+      title.textContent = "Population of Nusara, 2015–2025";
+      sub.textContent = "Millions of people, mid-year estimates. Source: Population Census 2025 and intercensal estimates.";
+      NusaraCharts.line("home-chart", pop.years, pop.totalMillions, { unit: "m", decimals: 2 });
+    }
+  }
+  NusaraCharts.toggle("home-toggle", show);
+})();
+</script>
+</body>
+</html>

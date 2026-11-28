@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health — NusaraStats</title>
+<meta name="description" content="Health in Nusara: life expectancy 76.8 years, infant mortality 9.2 per 1,000 live births, 2.8 hospital beds per 1,000 people.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">N</span>
+      <h1><a href="index.html">NusaraStats</a></h1>
+      <span class="tag">National Statistics Office of Nusara</span>
+    </div>
+    <nav class="mainnav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="population.html">Population</a>
+      <a href="economy.html">Economy</a>
+      <a href="health.html" class="active">Health</a>
+      <a href="education.html">Education</a>
+      <a href="environment.html">Environment</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>Health</h2>
+    <p class="lede">A child born in Nusara in 2025 can expect to live 76.8 years — 74.9 for boys and 78.8 for girls. Infant mortality has fallen by more than a third since 2015.</p>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Life expectancy</div>
+        <div class="value">76.8<span class="unit"> years</span></div>
+        <div class="delta">+2.7 on 2015</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Infant mortality</div>
+        <div class="value">9.2<span class="unit"> /1,000</span></div>
+        <div class="delta">−5.6 since 2015</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Hospital beds</div>
+        <div class="value">2.8<span class="unit"> /1,000</span></div>
+        <div class="delta">13,500 beds in 2025</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Health spending</div>
+        <div class="value">6.4<span class="unit">% of GDP</span></div>
+        <div class="delta">public + private, 2024</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Longer, healthier lives</h3>
+      <p class="small">Switch the chart between life expectancy and infant mortality. Both come from Health Statistics 2024.</p>
+      <div class="toggle" id="health-toggle">
+        <button type="button" data-view="life">Life expectancy</button>
+        <button type="button" data-view="infant">Infant mortality</button>
+      </div>
+      <p class="chart-title" id="health-chart-title">Life expectancy at birth, 2015–2025</p>
+      <p class="chart-sub" id="health-chart-sub">Years. Source: Health Statistics 2024 and vital registration.</p>
+      <div class="chart-wrap" id="health-chart"></div>
+    </div>
+
+    <div class="card">
+      <h3>Health system, 2025</h3>
+      <table class="data">
+        <thead><tr><th>Indicator</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Doctors per 1,000 people</td><td>1.9</td></tr>
+          <tr><td>Nurses per 1,000 people</td><td>4.6</td></tr>
+          <tr><td>Hospitals</td><td>86</td></tr>
+          <tr><td>Primary care clinics</td><td>412</td></tr>
+          <tr><td>Births attended by skilled staff</td><td>98.7%</td></tr>
+          <tr><td>Childhood immunisation coverage</td><td>96.2%</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Source: Health Statistics 2024, Ministry of Health administrative records.</p>
+    </div>
+
+    <div class="note">The fastest gains came in the outer isles, where infant mortality fell from 19.4 per 1,000 in 2015 to 12.1 in 2025 after the clinic-building programme.</div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <h4>National Statistics Office of Nusara</h4>
+    <p>1 Merdeka Square, Port Selat, Nusara · Figures updated 28 November 2026. See <a href="methodology.html">Methodology</a> for sources and notes.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  var h = NUSARA.health;
+  function show(view) {
+    var title = document.getElementById("health-chart-title");
+    var sub = document.getElementById("health-chart-sub");
+    if (view === "infant") {
+      title.textContent = "Infant mortality, 2015–2025";
+      sub.textContent = "Deaths under age one per 1,000 live births. Source: Health Statistics 2024.";
+      NusaraCharts.line("health-chart", h.infantYears, h.infantTrend, { unit: "", decimals: 1, color: "#e76f51" });
+    } else {
+      title.textContent = "Life expectancy at birth, 2015–2025";
+      sub.textContent = "Years. Source: Health Statistics 2024 and vital registration.";
+      NusaraCharts.line("health-chart", h.lifeYears, h.lifeTrend, { unit: "", decimals: 1 });
+    }
+  }
+  NusaraCharts.toggle("health-toggle", show);
+})();
+</script>
+</body>
+</html>

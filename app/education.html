@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Education — NusaraStats</title>
+<meta name="description" content="Education in Nusara: literacy 97.8%, primary enrolment 99.1%, secondary 94.3%, tertiary 41.7%, 2,148 schools.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">N</span>
+      <h1><a href="index.html">NusaraStats</a></h1>
+      <span class="tag">National Statistics Office of Nusara</span>
+    </div>
+    <nav class="mainnav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="population.html">Population</a>
+      <a href="economy.html">Economy</a>
+      <a href="health.html">Health</a>
+      <a href="education.html" class="active">Education</a>
+      <a href="environment.html">Environment</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>Education</h2>
+    <p class="lede">Nearly every child in Nusara is in school: primary enrolment is 99.1% and secondary enrolment 94.3%. Adult literacy stands at 97.8%, and 41.7% of young adults enter tertiary education.</p>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Adult literacy</div>
+        <div class="value">97.8<span class="unit">%</span></div>
+        <div class="delta">+1.9 pts since 2015</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Primary enrolment</div>
+        <div class="value">99.1<span class="unit">%</span></div>
+        <div class="delta">net rate, 2025</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Secondary enrolment</div>
+        <div class="value">94.3<span class="unit">%</span></div>
+        <div class="delta">net rate, 2025</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Schools</div>
+        <div class="value">2,148</div>
+        <div class="delta">public + private, 2025</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>More children staying in school</h3>
+      <p class="small">Switch the chart between enrolment trends and literacy by age group. Both come from Education Statistics 2025.</p>
+      <div class="toggle" id="edu-toggle">
+        <button type="button" data-view="enrolment">Enrolment trends</button>
+        <button type="button" data-view="literacy">Literacy by age</button>
+      </div>
+      <p class="chart-title" id="edu-chart-title">Net enrolment, 2015–2025</p>
+      <p class="chart-sub" id="edu-chart-sub">Percent of the age group enrolled. Source: Education Statistics 2025.</p>
+      <div class="chart-wrap" id="edu-chart"></div>
+      <p class="small" id="edu-chart-foot">Both series are plotted on the same scale; primary enrolment is teal, secondary enrolment is coral.</p>
+    </div>
+
+    <div class="card">
+      <h3>Tertiary education, 2025</h3>
+      <table class="data">
+        <thead><tr><th>Indicator</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Gross tertiary enrolment</td><td>41.7%</td></tr>
+          <tr><td>Universities and colleges</td><td>23</td></tr>
+          <tr><td>Students in tertiary education</td><td>312,400</td></tr>
+          <tr><td>Share of women among students</td><td>54.2%</td></tr>
+          <tr><td>Graduates per year</td><td>48,900</td></tr>
+          <tr><td>Public spending on education</td><td>4.9% of GDP</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Source: Education Statistics 2025, Ministry of Education administrative records.</p>
+    </div>
+
+    <div class="note">The remaining literacy gap is concentrated among residents aged 65 and over (91.6%), who left school before compulsory education was extended in 1982.</div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <h4>National Statistics Office of Nusara</h4>
+    <p>1 Merdeka Square, Port Selat, Nusara · Figures updated 28 November 2026. See <a href="methodology.html">Methodology</a> for sources and notes.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  var e = NUSARA.education;
+  function show(view) {
+    var title = document.getElementById("edu-chart-title");
+    var sub = document.getElementById("edu-chart-sub");
+    var foot = document.getElementById("edu-chart-foot");
+    if (view === "literacy") {
+      title.textContent = "Literacy by age group, 2025";
+      sub.textContent = "Percent of the age group who can read and write. Source: Education Statistics 2025.";
+      foot.textContent = "Literacy is measured by the Census self-assessment question, checked against the 2024 literacy survey.";
+      NusaraCharts.bar("edu-chart", e.literacyByAge, { unit: "%", decimals: 1 });
+    } else {
+      title.textContent = "Net enrolment, 2015–2025";
+      sub.textContent = "Percent of the age group enrolled. Source: Education Statistics 2025.";
+      foot.textContent = "Both series are plotted on the same scale; primary enrolment is teal, secondary enrolment is coral.";
+      NusaraCharts.line2("edu-chart", e.enrolYears, [
+        { label: "Primary", values: e.primaryTrend, color: "#0f4c5c" },
+        { label: "Secondary", values: e.secondaryTrend, color: "#e76f51" }
+      ], { unit: "%", decimals: 1 });
+    }
+  }
+  NusaraCharts.toggle("edu-toggle", show);
+})();
+</script>
+</body>
+</html>

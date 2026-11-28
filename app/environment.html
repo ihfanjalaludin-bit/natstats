@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment — NusaraStats</title>
+<meta name="description" content="Environment in Nusara: forest cover 54.2%, renewable electricity 38.6%, CO2 per capita 3.1 tonnes, 18.9% of land protected.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">N</span>
+      <h1><a href="index.html">NusaraStats</a></h1>
+      <span class="tag">National Statistics Office of Nusara</span>
+    </div>
+    <nav class="mainnav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="population.html">Population</a>
+      <a href="economy.html">Economy</a>
+      <a href="health.html">Health</a>
+      <a href="education.html">Education</a>
+      <a href="environment.html" class="active">Environment</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>Environment</h2>
+    <p class="lede">Forests cover 54.2% of Nusara's land, and 38.6% of electricity now comes from renewable sources — up from 24.1% in 2015. Carbon dioxide emissions are 3.1 tonnes per person.</p>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Forest cover</div>
+        <div class="value">54.2<span class="unit">%</span></div>
+        <div class="delta">−2.6 pts since 2015</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Renewable electricity</div>
+        <div class="value">38.6<span class="unit">%</span></div>
+        <div class="delta">+14.5 pts since 2015</div>
+      </div>
+      <div class="kpi">
+        <div class="label">CO₂ per capita</div>
+        <div class="value">3.1<span class="unit"> tonnes</span></div>
+        <div class="delta">−0.4 since 2015</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Protected land</div>
+        <div class="value">18.9<span class="unit">%</span></div>
+        <div class="delta">9,490 km² protected</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Forests shrinking slowly, renewables rising fast</h3>
+      <p class="small">Switch the chart between forest cover and the renewable share of electricity. Both come from Environment Indicators 2025.</p>
+      <div class="toggle" id="env-toggle">
+        <button type="button" data-view="forest">Forest cover</button>
+        <button type="button" data-view="renewable">Renewable electricity</button>
+      </div>
+      <p class="chart-title" id="env-chart-title">Forest cover, 2015–2025</p>
+      <p class="chart-sub" id="env-chart-sub">Percent of land area under forest. Source: Environment Indicators 2025.</p>
+      <div class="chart-wrap" id="env-chart"></div>
+    </div>
+
+    <div class="card">
+      <h3>Environment indicators, 2025</h3>
+      <table class="data">
+        <thead><tr><th>Indicator</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Recycling rate, municipal waste</td><td>42.5%</td></tr>
+          <tr><td>Access to clean drinking water</td><td>96.8%</td></tr>
+          <tr><td>Access to safely managed sanitation</td><td>89.4%</td></tr>
+          <tr><td>Marine protected areas</td><td>12.3% of waters</td></tr>
+          <tr><td>Air quality, days rated good</td><td>312 days</td></tr>
+          <tr><td>Electricity from solar</td><td>11.2%</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Source: Environment Indicators 2025, Ministry of Environment monitoring network.</p>
+    </div>
+
+    <div class="note">Forest loss has slowed every year since 2019, when the logging moratorium took effect; the Office attributes the remaining loss mainly to smallholder clearing in the Timur Isles.</div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <h4>National Statistics Office of Nusara</h4>
+    <p>1 Merdeka Square, Port Selat, Nusara · Figures updated 28 November 2026. See <a href="methodology.html">Methodology</a> for sources and notes.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  var env = NUSARA.environment;
+  function show(view) {
+    var title = document.getElementById("env-chart-title");
+    var sub = document.getElementById("env-chart-sub");
+    if (view === "renewable") {
+      title.textContent = "Renewable share of electricity, 2015–2025";
+      sub.textContent = "Percent of electricity generated. Source: Environment Indicators 2025.";
+      NusaraCharts.line("env-chart", env.renewableYears, env.renewableTrend, { unit: "%", decimals: 1, color: "#2a9d8f" });
+    } else {
+      title.textContent = "Forest cover, 2015–2025";
+      sub.textContent = "Percent of land area under forest. Source: Environment Indicators 2025.";
+      NusaraCharts.line("env-chart", env.forestYears, env.forestTrend, { unit: "%", decimals: 1 });
+    }
+  }
+  NusaraCharts.toggle("env-toggle", show);
+})();
+</script>
+</body>
+</html>

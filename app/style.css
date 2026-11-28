@@ -1,0 +1,155 @@
+/* NusaraStats — National Statistics Office of Nusara. Original design. */
+:root {
+  --teal: #0f4c5c;
+  --teal-deep: #0a3540;
+  --coral: #e76f51;
+  --gold: #e9c46a;
+  --sand: #f6f2e9;
+  --paper: #fffdf7;
+  --ink: #22333b;
+  --muted: #5f6f76;
+  --line: #d9d2c2;
+  --good: #2a9d8f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.55;
+}
+a { color: var(--teal); }
+a:hover { color: var(--coral); }
+
+/* Header */
+.site-head {
+  background: var(--teal-deep);
+  color: #fff;
+  padding: 0;
+}
+.site-head .wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 20px 0;
+}
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand .mark {
+  display: inline-block;
+  width: 34px; height: 34px;
+  background: var(--gold);
+  color: var(--teal-deep);
+  font-weight: 800;
+  font-size: 20px;
+  text-align: center;
+  line-height: 34px;
+  border-radius: 6px;
+}
+.brand h1 { font-size: 24px; margin: 0; letter-spacing: .2px; }
+.brand h1 a { color: #fff; text-decoration: none; }
+.brand .tag { color: #cfe3e6; font-size: 13px; }
+nav.mainnav { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 2px; }
+nav.mainnav a {
+  color: #dcebee;
+  text-decoration: none;
+  padding: 9px 13px;
+  border-radius: 6px 6px 0 0;
+  font-size: 14.5px;
+}
+nav.mainnav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+nav.mainnav a.active { background: var(--sand); color: var(--teal-deep); font-weight: 700; }
+
+/* Layout */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+main .wrap { padding-top: 26px; padding-bottom: 40px; }
+h2 { color: var(--teal); font-size: 26px; margin: 6px 0 10px; }
+h3 { color: var(--teal); font-size: 19px; margin: 26px 0 8px; }
+.lede { font-size: 17px; color: #3c4c53; max-width: 72ch; }
+.small { font-size: 13px; color: var(--muted); }
+.note {
+  background: #fdf6e3;
+  border-left: 4px solid var(--gold);
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 18px 0;
+}
+
+/* Key indicators */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+.kpi {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.kpi .label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.kpi .value { font-size: 30px; font-weight: 800; color: var(--teal); line-height: 1.15; }
+.kpi .value .unit { font-size: 15px; font-weight: 600; color: var(--muted); }
+.kpi .delta { font-size: 13px; color: var(--good); font-weight: 600; }
+.kpi .delta.down { color: var(--coral); }
+
+/* Cards and chart panels */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 18px 0;
+}
+.card h3 { margin-top: 0; }
+.chart-wrap { width: 100%; overflow-x: auto; }
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+.toggle { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.toggle button {
+  border: 1px solid var(--teal);
+  background: #fff;
+  color: var(--teal);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.toggle button:hover { background: #e8f1f2; }
+.toggle button.on { background: var(--teal); color: #fff; font-weight: 700; }
+.chart-title { font-weight: 700; color: var(--teal); margin: 12px 0 2px; }
+.chart-sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+
+/* Tables */
+table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 10px 0; }
+table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data thead th { background: var(--teal); color: #fff; }
+table.data tbody tr:nth-child(even) { background: #f2ede0; }
+table.data tr.hl td { background: #fdeeda; font-weight: 700; }
+
+/* Two-column sections */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cols .card { margin: 0; }
+ul.tight { margin: 6px 0; padding-left: 20px; }
+ul.tight li { margin: 4px 0; }
+
+/* Footer */
+.site-foot { background: var(--teal-deep); color: #cfe3e6; font-size: 13.5px; }
+.site-foot .wrap { padding-top: 22px; padding-bottom: 26px; }
+.site-foot a { color: #ffe9a8; }
+.site-foot h4 { color: #fff; margin: 0 0 6px; font-size: 15px; }
+
+/* Release list */
+.release { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.release:last-child { border-bottom: 0; }
+.release .date { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .cols { grid-template-columns: 1fr; }
+  .brand h1 { font-size: 20px; }
+  h2 { font-size: 22px; }
+  nav.mainnav a { padding: 8px 9px; font-size: 13.5px; }
+  .kpi .value { font-size: 24px; }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population — NusaraStats</title>
+<meta name="description" content="Population of Nusara: 4.82 million in 2025, age structure, the five provinces and urban share.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">N</span>
+      <h1><a href="index.html">NusaraStats</a></h1>
+      <span class="tag">National Statistics Office of Nusara</span>
+    </div>
+    <nav class="mainnav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="population.html" class="active">Population</a>
+      <a href="economy.html">Economy</a>
+      <a href="health.html">Health</a>
+      <a href="education.html">Education</a>
+      <a href="environment.html">Environment</a>
+      <a href="methodology.html">Methodology</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>Population</h2>
+    <p class="lede">Nusara had 4,821,300 residents at the 2025 Population Census, up 1.1% on 2024. Two in three residents live in urban areas, and the median age is 31.2 years.</p>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Population, 2025</div>
+        <div class="value">4.82<span class="unit"> million</span></div>
+        <div class="delta">+1.1% on 2024</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Urban share</div>
+        <div class="value">68.4<span class="unit">%</span></div>
+        <div class="delta">+0.6 pts on 2020</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Median age</div>
+        <div class="value">31.2<span class="unit"> years</span></div>
+        <div class="delta">+0.3 on 2024</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Density</div>
+        <div class="value">96<span class="unit"> /km²</span></div>
+        <div class="delta">land area 50,200 km²</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Who lives in Nusara</h3>
+      <p class="small">Switch the chart between the age structure and the regional split. Both come from the 2025 Census.</p>
+      <div class="toggle" id="pop-toggle">
+        <button type="button" data-view="age">Age structure</button>
+        <button type="button" data-view="region">Population by province</button>
+      </div>
+      <p class="chart-title" id="pop-chart-title">Age structure, 2025</p>
+      <p class="chart-sub" id="pop-chart-sub">Share of the total population by age group. Source: Population Census 2025.</p>
+      <div class="chart-wrap" id="pop-chart"></div>
+    </div>
+
+    <div class="card">
+      <h3>Population by province, 2025</h3>
+      <table class="data">
+        <thead><tr><th>Province</th><th>Population</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr><td>Selat Province</td><td>1,684,000</td><td>34.9%</td></tr>
+          <tr><td>Tanjung Province</td><td>1,213,000</td><td>25.2%</td></tr>
+          <tr><td>Barat Isles</td><td>874,000</td><td>18.1%</td></tr>
+          <tr><td>Timur Isles</td><td>692,000</td><td>14.4%</td></tr>
+          <tr><td>Utara Province</td><td>358,300</td><td>7.4%</td></tr>
+          <tr class="hl"><td>Nusara total</td><td>4,821,300</td><td>100.0%</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Source: Population Census 2025, National Statistics Office. Selat Province holds the capital, Port Selat.</p>
+    </div>
+
+    <div class="note">Growth has slowed from 1.6% a year in 2015 to 1.1% in 2025 as fertility fell; the Office projects 5.1 million residents by 2035 on current trends.</div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <h4>National Statistics Office of Nusara</h4>
+    <p>1 Merdeka Square, Port Selat, Nusara · Figures updated 28 November 2026. See <a href="methodology.html">Methodology</a> for sources and notes.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  var pop = NUSARA.population;
+  function show(view) {
+    var title = document.getElementById("pop-chart-title");
+    var sub = document.getElementById("pop-chart-sub");
+    if (view === "region") {
+      title.textContent = "Population by province, 2025";
+      sub.textContent = "Share of the total population. Source: Population Census 2025.";
+      NusaraCharts.bar("pop-chart", pop.regions.map(function (r) { return { label: r.name, value: r.share }; }), { unit: "%", decimals: 1 });
+    } else {
+      title.textContent = "Age structure, 2025";
+      sub.textContent = "Share of the total population by age group. Source: Population Census 2025.";
+      NusaraCharts.bar("pop-chart", pop.ageGroups, { unit: "%", decimals: 1 });
+    }
+  }
+  NusaraCharts.toggle("pop-toggle", show);
+})();
+</script>
+</body>
+</html>
